@@ -1,38 +1,44 @@
 [
     {
-        "title": "titel",
-        "artist": "interpret",
+        "title": "Midnight Echoes",
+        "artist": "Nova Ray",
         "trackSrc": "./tracks/glasswoosh2.wav",
-        "trackImg": "./img/albumcover1.jpg"
+        "trackImg": "./img/albumcover1.jpg",
+        "tags": [ "Techno", "Groove", "Bounce"]
     },
     {
-        "title": "babedibubedi",
-        "artist": "delivery",
+        "title": "Lost in the Skyline",
+        "artist": "Knox",
+        "trackSrc": "./tracks/acid1.wav",
+        "trackImg": "./img/albumcover2.jpg",
+        "tags": [ "Techno", "Groove", "Bounce"]
+    },
+    {
+        "title": "Fading Lights",
+        "artist": "Luna Ash",
         "trackSrc": "./tracks/glasswoosh2.wav",
-        "trackImg": "./img/albumcover2.jpg"
+        "trackImg": "./img/albumcover3.jpg",
+        "tags": [ "Techno", "Groove", "Bounce"]
+    },
+    {
+        "title": "Atlas Bloom",
+        "artist": "bay laurel",
+        "trackSrc": "./tracks/glasswoosh2.wav",
+        "trackImg": "./img/albumcover4.jpg",
+        "tags": [ "Techno", "Groove", "Bounce"]
+    },
+    {
+        "title": "Violet Skies",
+        "artist": "DJ Lavalampe",
+        "trackSrc": "./tracks/glasswoosh2.wav",
+        "trackImg": "./img/albumcover5.jpg",
+        "tags": [ "Techno", "Groove", "Bounce"]
     },
     {
         "title": "intro",
-        "artist": "bay laurel",
+        "artist": "Good Boombox",
         "trackSrc": "./tracks/glasswoosh2.wav",
-        "trackImg": "./img/albumcover3.jpg"
-    },
-    {
-        "title": "titel",
-        "artist": "interpret",
-        "trackSrc": "./tracks/glasswoosh2.wav",
-        "trackImg": "./img/albumcover1.jpg"
-    },
-    {
-        "title": "babedibubedi",
-        "artist": "delivery",
-        "trackSrc": "./tracks/glasswoosh2.wav",
-        "trackImg": "./img/albumcover2.jpg"
-    },
-    {
-        "title": "intro",
-        "artist": "bay laurel",
-        "trackSrc": "./tracks/glasswoosh2.wav",
-        "trackImg": "./img/albumcover3.jpg"
+        "trackImg": "./img/albumcover3.jpg",
+        "tags": ["House"]
     }
 ]

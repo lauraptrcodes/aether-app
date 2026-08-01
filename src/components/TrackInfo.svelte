@@ -1,6 +1,8 @@
 <script>
     import { onMount } from "svelte";
+    import { onDestroy } from "svelte";
     import Button from "./Button.svelte";
+    import Icon from "./Icon.svelte";
 
     export let track;
     let infoIsOpen = false;
@@ -8,12 +10,20 @@
     export let paused;
     let timeElapsed = 0;
     export let trackDuration;
+    let tailwindClasses = 'fill-none stroke-aether-salmon';
+
     $: remainingTime = trackDuration - timeElapsed;
 
     let emptyProgressBarWidth;
     $: progressBarWidth = emptyProgressBarWidth ? emptyProgressBarWidth / trackDuration * timeElapsed : 0;
-    $: console.log(progressBarWidth);
-
+    //$: console.log(progressBarWidth);
+    function formatTime(seconds) {
+        const totalSeconds = Math.max(0, Math.round(seconds || 0));
+        const minutes = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${minutes}:${secs.toString().padStart(2, "0")}`;
+    }
+    $: formattedRemainingTime = formatTime(remainingTime);
     let infoOpenClass = infoIsOpen ? "w-24 rounded-lg" : "w-full";
     let infoTextClass = "opacity-0";
 
@@ -22,20 +32,60 @@
         infoOpenClass = infoIsOpen ? "w-24 rounded-lg m-2" : "w-full";
         infoTextClass = infoIsOpen ? "opacity-100" : "opacity-0";
     }
+/*
+    function initTimeline(){
+        interval = setInterval(() => {
+            if(!trackDuration || paused) {
+                return;
+            }
+            timeElapsed += 1;
+            if(remainingTime <= 0){
+                console.log('ended');
+                clearInterval(interval);
+                timeElapsed = 1;
+                progressBarWidth = 0;
+            }
+        }, 1000);        
+    }
 
     onMount(() => {
         interval = setInterval(() => {
             if(!trackDuration || paused) {
                 return;
             }
-            if(remainingTime === 0){
+            timeElapsed += 1;
+            if(remainingTime <= 0){
+                console.log('ended');
                 clearInterval(interval);
                 timeElapsed = 0;
                 progressBarWidth = 0;
             }
-            timeElapsed += 1;
         }, 1000)
+    });*/
+    function startTimeline() {
+        clearInterval(interval);
+        interval = setInterval(() => {
+            if (!trackDuration || paused) {
+                return;
+            }
+            timeElapsed += 1;
+            if (timeElapsed >= trackDuration) {
+                clearInterval(interval);
+            }
+        }, 1000);
+    }
+
+    // Läuft bei jedem neuen Track (neue Objekt-Referenz aus tracks[currentTrackIndex])
+    // und setzt die Zeitachse zurück + startet das Intervall neu.
+    $: if (track) {
+        timeElapsed = 0;
+        startTimeline();
+    }
+
+    onMount(()=>{
+        
     });
+    onDestroy(() => clearInterval(interval));
 </script>
 
 <div
@@ -66,13 +116,32 @@
             />
         </div>
         <div
-            class="absolute top-24 left-0 ml-2 mr-2 mt-8 transition-all duration-700 {infoTextClass}"
+            class="absolute top-24 left-0 mx-2 mt-8 transition-all duration-700 {infoTextClass}"
         >
+            <div class="flex mt-4 mb-2">
+                {#each track.tags as tag}
+                    <div class="px-2 py-1 mr-2 rounded-3xl border-aether-mid-gray border text-aether-mid-gray text-xs">{tag}</div>
+                {/each}
+            </div>
             <p class="text-aether-mid-gray">
                 A text about the making of the song and the interpret - perhaps
                 links to find the interpret elsewhere
             </p>
-        </div>
+            <div class="flex  mx-2 mt-4">
+                <Icon iconName="cd" tailwindClasses={tailwindClasses}></Icon>
+                <a class="text-aether-salmon decoration-aether-salmon underline ml-2">Link to music</a>
+            </div>
+            <div class="flex  mx-2 mt-4">
+                <Icon iconName="ticket" tailwindClasses={tailwindClasses}></Icon>
+                <div class="mx-2">
+                    <a href="#" class="text-aether-salmon hover:underline ml-2">Big Festival, <br>
+                        31.07.2026, 18Uhr <br>
+                        C2Ost Club, 3km away from you
+                    </a>
+                </div>
+            </div>
+
+        </div>        
     </div>
     <!--timeline-->
     <div class="w-full">
@@ -81,8 +150,8 @@
 
             </div>
         </div>
-        <p class="text-aether-white">
-            {remainingTime}
+        <p class="text-aether-white text-right m-2">
+            - {formattedRemainingTime} 
         </p>
     </div>
     <div

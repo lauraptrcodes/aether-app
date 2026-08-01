@@ -1,0 +1,38 @@
+[
+    {
+        "name": "interpret",
+        "linkToMusic": "./tracks/glasswoosh2.wav",
+        "gigs": [
+            {
+                "eventName": "Big Festival",
+                "eventLink": "Big Festival",
+                "date": "31.07.2026, 18 Uhr",
+                "locationName": "C2Ost"
+            }
+        ]
+    },
+    {
+        "name": "interpret",
+        "linkToMusic": "./tracks/glasswoosh2.wav",
+        "gigs": [
+            {
+                "eventName": "Big Festival",
+                "eventLink": "Big Festival",
+                "date": "31.07.2026, 18 Uhr",
+                "locationName": "C2Ost"
+            }
+        ]
+    },
+    {
+        "name": "interpret",
+        "linkToMusic": "./tracks/glasswoosh2.wav",
+        "gigs": [
+            {
+                "eventName": "Big Festival",
+                "eventLink": "Big Festival",
+                "date": "31.07.2026, 18 Uhr",
+                "locationName": "C2Ost"
+            }
+        ]
+    },
+]

@@ -25,3 +25,4 @@
     <Button icon="mute" on:clicked={toggleMute}></Button>
     <Button icon={playPauseIcon} on:clicked={togglePlay}></Button>
 </div>
+ 

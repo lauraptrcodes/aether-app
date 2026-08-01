@@ -7,6 +7,7 @@
     import Controls from "./Controls.svelte";
 
     let currentTrackIndex = 0; // tracks brauchen vllt eindeutige id's weil der aktuelle track ja immer auf die erste stelle in der queue rutscht
+    let playCount = 0; // steigt unbegrenzt, dient der Queue als stabiler Animations-Key (übersteht das Modulo-Wrapping von currentTrackIndex)
     let totalTrackTime;
 
     let audioFile; // = new Audio(tracks[currentTrackIndex].trackSrc);
@@ -55,6 +56,7 @@
     }
 
     function handleNextTrack(){
+        playCount += 1;
         currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
         loadAndPlayTrack();
     }
@@ -62,7 +64,7 @@
 
 <div class="aether-content">
     <div class="grid grid-cols-2 gap-4 h-screen mx-8">
-        <Queue {currentTrackIndex}/>
+        <Queue {currentTrackIndex} {playCount}/>
         <TrackInfo track={tracks[currentTrackIndex]} paused={audioPaused} trackDuration={totalTrackTime}/>
     </div>
     <Controls
