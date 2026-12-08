@@ -4,9 +4,12 @@
 
     const dispatch = createEventDispatcher();
 
-    export let icon;
-    export let buttonText;
+    export let icon = '';
+    export let buttonText = '';
     export let appearance = 'primary';
+    /** @type {'button' | 'submit' | 'reset'} */
+    export let type = 'button';
+    export let disabled = false;
 
     let isActive = false;
     const primaryClasses = 'hover:bg-aether-dark-gray';
@@ -41,7 +44,7 @@
 </script>
 
 <!-- markup (zero or more items) goes here -->
-<div class="aether-button" role="button" on:click={handleClick}>
+<button class="aether-button disabled:opacity-50 disabled:cursor-not-allowed" {type} {disabled} on:click={handleClick}>
     <div class="{appearanceClass} group p-2 rounded-md">
         {#if icon}
             <Icon iconName={icon} tailwindClasses={iconClass} />
@@ -52,4 +55,4 @@
             </p>
         {/if}
     </div>
-</div>
+</button>
